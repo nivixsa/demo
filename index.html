@@ -65,6 +65,15 @@
   .stat b { display: block; font-size: 2.4rem; font-weight: 800; color: var(--accent); }
   .stat span { color: var(--muted); }
 
+  .faq { max-width: 720px; margin: 0 auto; display: grid; gap: 12px; }
+  .faq details { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px 20px; }
+  .faq summary { cursor: pointer; font-weight: 600; list-style: none; display: flex; justify-content: space-between; gap: 12px; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: "+"; color: var(--accent); font-size: 1.3rem; line-height: 1; transition: transform .2s; }
+  .faq details[open] summary::after { transform: rotate(45deg); }
+  .faq details p { color: var(--muted); margin-top: 10px; }
+  code { font-size: .9em; padding: 1px 6px; border-radius: 6px; background: color-mix(in srgb, var(--accent) 12%, transparent); }
+
   form { max-width: 480px; margin: 0 auto; display: flex; gap: 10px; flex-wrap: wrap; }
   input { flex: 1 1 220px; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--border);
           background: var(--surface); color: var(--text); font: inherit; }
@@ -84,6 +93,7 @@
       <div class="links">
         <a href="#features">Features</a>
         <a href="#stats">Stats</a>
+        <a href="#faq">FAQ</a>
         <a href="#contact">Contact</a>
         <button class="theme-btn" id="theme" aria-label="Toggle theme">🌓</button>
       </div>
@@ -121,6 +131,31 @@
       <div class="stat"><b data-to="99">0</b><span>% Uptime</span></div>
       <div class="stat"><b data-to="24">0</b><span>Countries</span></div>
       <div class="stat"><b data-to="7">0</b><span>Day support</span></div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <h2>FAQ</h2>
+      <p class="sub">Quick answers to common questions.</p>
+      <div class="faq">
+        <details>
+          <summary>Do I need to install anything?</summary>
+          <p>No. It's a single HTML file — open it in any browser, or serve the folder with any web server.</p>
+        </details>
+        <details>
+          <summary>How do I change the colors?</summary>
+          <p>Edit the CSS variables at the top of the file (<code>--accent</code>, <code>--bg</code>, …). Light and dark themes each have their own set.</p>
+        </details>
+        <details>
+          <summary>Does the email form send anything?</summary>
+          <p>No. It only shows a thank-you message. Connect it to a backend or a form service to collect real sign-ups.</p>
+        </details>
+        <details>
+          <summary>Can other devices on my network see it?</summary>
+          <p>Yes, if you serve it with <code>python -m http.server 8080 --bind 0.0.0.0</code> and open this PC's IP on port 8080.</p>
+        </details>
+      </div>
     </div>
   </section>
 
