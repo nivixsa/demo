@@ -1,8 +1,10 @@
-# IndexDemo
+# IndexDemo — Haunted Night
 
-A single-file demo landing page (`index.html`) — plain HTML, CSS and JS, no build step.
+A single-file Halloween landing page (`index.html`) — plain HTML, CSS and JS, no build step.
 
-Sections: hero, feature cards, animated stats, FAQ, and a demo email form (nothing is sent). Follows the system light/dark theme, with a toggle in the nav bar.
+Sections: night-sky hero (moon, stars, flying bats), countdown to Halloween night, clickable pumpkin patch, event cards, a random costume generator, and an FAQ. On desktop, ghosts and bats trail the mouse. Animations switch off when the system's "reduce motion" setting is on.
+
+Fonts (Creepster, Inter) load from Google Fonts, so headings fall back to a plain font when offline.
 
 ## Run it
 
@@ -16,4 +18,4 @@ Then open `http://<this-PC's-IP>:8080` from any device on the same Wi-Fi. Press 
 
 ## Customize
 
-Colors are CSS variables at the top of `index.html` (`--accent`, `--bg`, …), with a separate set for dark mode.
+Colors are CSS variables at the top of `index.html` (`--pumpkin`, `--slime`, `--night`, …). The countdown targets 7 PM on 31 October; change it in the `target()` function.
