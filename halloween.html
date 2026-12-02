@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Haunted Night</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Creepster&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --night: #0d0716; --night-2: #1a0f2b; --surface: #21143a; --border: #3a2560;
+    --text: #f3eaff; --muted: #b8a6d6; --pumpkin: #ff7a1a; --pumpkin-2: #ffb347;
+    --slime: #8cff4a; --moon: #fff4c9;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: Inter, system-ui, sans-serif; color: var(--text); line-height: 1.6; overflow-x: hidden;
+         background: radial-gradient(ellipse at 70% 0%, #3b1d5e 0%, var(--night-2) 40%, var(--night) 100%) fixed;
+         background-color: var(--night); }
+  a { color: inherit; text-decoration: none; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 16px; }
+  .spooky { font-family: Creepster, Impact, fantasy; letter-spacing: .04em; font-weight: 400; }
+
+  /* Nav */
+  header { position: sticky; top: 0; z-index: 20; background: rgba(13, 7, 22, .8); backdrop-filter: blur(8px);
+           border-bottom: 1px solid var(--border); }
+  nav { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .logo { font-size: 1.6rem; color: var(--pumpkin); }
+  .links { display: flex; gap: 22px; }
+  .links a { color: var(--muted); font-weight: 600; font-size: .95rem; }
+  .links a:hover { color: var(--pumpkin-2); }
+
+  /* Hero night sky */
+  .hero { position: relative; min-height: 88vh; display: grid; place-items: center; text-align: center; overflow: hidden; }
+  .stars { position: absolute; inset: 0; pointer-events: none; }
+  .star { position: absolute; width: 2px; height: 2px; background: #fff; border-radius: 50%; animation: twinkle 3s infinite ease-in-out; }
+  @keyframes twinkle { 50% { opacity: .15; } }
+  .moon { position: absolute; top: 8%; right: 10%; width: clamp(110px, 18vw, 190px); aspect-ratio: 1; border-radius: 50%;
+          background: radial-gradient(circle at 35% 35%, var(--moon), #f1d98a 70%, #d9b860);
+          box-shadow: 0 0 60px 20px rgba(255, 230, 150, .25), 0 0 140px 60px rgba(255, 200, 100, .08); }
+  .moon::before, .moon::after { content: ""; position: absolute; border-radius: 50%; background: rgba(180, 150, 80, .35); }
+  .moon::before { width: 22%; height: 22%; top: 30%; left: 55%; }
+  .moon::after { width: 14%; height: 14%; top: 60%; left: 30%; }
+  .bat { position: absolute; width: 46px; fill: #050208; animation: fly linear infinite; }
+  @keyframes fly {
+    0% { transform: translate(-10vw, 0) scale(.8); }
+    25% { transform: translate(25vw, -40px) scale(1); }
+    50% { transform: translate(55vw, 20px) scale(.9); }
+    75% { transform: translate(85vw, -30px) scale(1.05); }
+    100% { transform: translate(115vw, 0) scale(.8); }
+  }
+  .bat .wing { animation: flap .25s infinite alternate ease-in-out; transform-origin: 50% 50%; }
+  @keyframes flap { to { transform: scaleY(.45); } }
+  .hills { position: absolute; bottom: 0; left: 0; width: 100%; height: 140px; }
+  .hero-inner { position: relative; z-index: 2; padding: 80px 0 120px; }
+  .tag { display: inline-block; padding: 4px 14px; border-radius: 999px; font-size: .8rem; font-weight: 600;
+         background: rgba(255, 122, 26, .15); color: var(--pumpkin-2); border: 1px solid rgba(255, 122, 26, .35); margin-bottom: 18px; }
+  h1 { font-size: clamp(3rem, 11vw, 7rem); line-height: 1; color: var(--pumpkin);
+       text-shadow: 0 0 18px rgba(255, 122, 26, .55), 0 4px 0 #6b2a00; }
+  h1 .drip { color: var(--slime); text-shadow: 0 0 18px rgba(140, 255, 74, .5), 0 4px 0 #1f5200; }
+  .hero p { color: var(--muted); font-size: 1.15rem; max-width: 560px; margin: 18px auto 30px; }
+  .btn { display: inline-block; padding: 12px 24px; border-radius: 12px; font-weight: 700; border: 1px solid var(--border);
+         transition: transform .15s, box-shadow .15s; cursor: pointer; font: inherit; font-weight: 700; color: var(--text); background: var(--surface); }
+  .btn.primary { background: linear-gradient(180deg, var(--pumpkin-2), var(--pumpkin)); color: #2a1000; border: none;
+                 box-shadow: 0 6px 24px rgba(255, 122, 26, .4); }
+  .btn:hover { transform: translateY(-2px); }
+  .cta { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+
+  section { padding: 72px 0; }
+  h2 { font-size: clamp(2.2rem, 6vw, 3.2rem); text-align: center; color: var(--pumpkin-2); }
+  .sub { text-align: center; color: var(--muted); margin: 4px 0 40px; }
+
+  /* Countdown */
+  .count { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; max-width: 640px; margin: 0 auto; }
+  .unit { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 20px 8px; text-align: center; }
+  .unit b { display: block; font-family: Creepster, fantasy; font-size: clamp(2rem, 7vw, 3.2rem); color: var(--pumpkin); line-height: 1.1; font-weight: 400; }
+  .unit span { color: var(--muted); font-size: .85rem; text-transform: uppercase; letter-spacing: .08em; }
+
+  /* Pumpkins */
+  .patch { display: flex; justify-content: center; gap: clamp(12px, 4vw, 40px); flex-wrap: wrap; margin-bottom: 10px; }
+  .pumpkin { width: clamp(80px, 18vw, 120px); cursor: pointer; transition: transform .2s; }
+  .pumpkin:hover { transform: rotate(-6deg) scale(1.06); }
+  .pumpkin .face { fill: #2a1000; transition: fill .3s, filter .3s; }
+  .pumpkin.lit .face { fill: #ffe066; filter: drop-shadow(0 0 6px #ffb300); animation: flicker 1.4s infinite; }
+  @keyframes flicker { 0%,100% { opacity: 1; } 40% { opacity: .75; } 60% { opacity: .95; } 80% { opacity: .7; } }
+  .hint { text-align: center; color: var(--muted); font-size: .9rem; }
+
+  /* Event cards */
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 20px; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 24px;
+          transition: transform .2s, box-shadow .2s, border-color .2s; }
+  .card:hover { transform: translateY(-5px); border-color: var(--pumpkin); box-shadow: 0 14px 34px rgba(255, 122, 26, .15); }
+  .card .emoji { font-size: 2rem; }
+  .card h3 { font-size: 1.15rem; margin: 8px 0 4px; }
+  .card .when { color: var(--pumpkin-2); font-size: .85rem; font-weight: 600; }
+  .card p { color: var(--muted); font-size: .95rem; margin-top: 6px; }
+
+  /* Costume generator */
+  .costume { max-width: 560px; margin: 0 auto; text-align: center; background: var(--surface); border: 1px solid var(--border);
+             border-radius: 20px; padding: 32px 20px; }
+  #idea { font-family: Creepster, fantasy; font-size: clamp(1.6rem, 6vw, 2.4rem); color: var(--slime); min-height: 2.6em;
+          display: grid; place-items: center; text-shadow: 0 0 14px rgba(140, 255, 74, .35); margin-bottom: 16px; }
+
+  footer { border-top: 1px solid var(--border); padding: 28px 0; color: var(--muted); font-size: .9rem; text-align: center; }
+  footer a { color: var(--pumpkin-2); }
+
+  /* Ghost cursor trail */
+  .ghost { position: fixed; pointer-events: none; z-index: 50; font-size: 18px; animation: rise 1.1s forwards ease-out; }
+  @keyframes rise { to { transform: translateY(-40px) scale(.6); opacity: 0; } }
+
+  @media (max-width: 600px) { .links a:not(.home) { display: none; } .count { gap: 8px; }
+                              .moon { width: 80px; top: 3%; right: 6%; } }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <nav>
+      <a class="logo spooky" href="#">Haunted Night</a>
+      <div class="links">
+        <a href="#countdown">Countdown</a>
+        <a href="#events">Events</a>
+        <a href="#costume">Costumes</a>
+        <a class="home" href="index.html">← Home</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="stars" id="stars"></div>
+    <div class="moon"></div>
+    <svg class="bat" style="top:22%;animation-duration:14s" viewBox="0 0 64 32"><g class="wing"><path d="M32 14c-4-6-12-9-20-8 4 2 5 5 4 8-4-2-9-2-14 1 6 1 10 4 12 9 3-3 8-4 12-2 2-3 4-5 6-5s4 2 6 5c4-2 9-1 12 2 2-5 6-8 12-9-5-3-10-3-14-1-1-3 0-6 4-8-8-1-16 2-20 8z"/></g><circle cx="32" cy="16" r="4"/></svg>
+    <svg class="bat" style="top:38%;animation-duration:19s;animation-delay:-6s;width:32px" viewBox="0 0 64 32"><g class="wing"><path d="M32 14c-4-6-12-9-20-8 4 2 5 5 4 8-4-2-9-2-14 1 6 1 10 4 12 9 3-3 8-4 12-2 2-3 4-5 6-5s4 2 6 5c4-2 9-1 12 2 2-5 6-8 12-9-5-3-10-3-14-1-1-3 0-6 4-8-8-1-16 2-20 8z"/></g><circle cx="32" cy="16" r="4"/></svg>
+    <svg class="bat" style="top:14%;animation-duration:23s;animation-delay:-12s;width:38px" viewBox="0 0 64 32"><g class="wing"><path d="M32 14c-4-6-12-9-20-8 4 2 5 5 4 8-4-2-9-2-14 1 6 1 10 4 12 9 3-3 8-4 12-2 2-3 4-5 6-5s4 2 6 5c4-2 9-1 12 2 2-5 6-8 12-9-5-3-10-3-14-1-1-3 0-6 4-8-8-1-16 2-20 8z"/></g><circle cx="32" cy="16" r="4"/></svg>
+
+    <div class="wrap hero-inner">
+      <div class="tag">🎃 Oct 31 · Doors open at dusk</div>
+      <h1 class="spooky">Haunted <span class="drip">Night</span></h1>
+      <p>Pumpkins, potions and things that go bump. Join the spookiest party on the block — if you dare.</p>
+      <div class="cta">
+        <a class="btn primary" href="#events">See the events</a>
+        <a class="btn" href="#costume">Pick a costume</a>
+      </div>
+    </div>
+
+    <svg class="hills" viewBox="0 0 1440 140" preserveAspectRatio="none" aria-hidden="true">
+      <path fill="#07030d" d="M0 140V80c120-40 240-60 360-30s200 50 320 20 260-80 400-50 240 50 360 20v100z"/>
+      <g fill="#07030d">
+        <rect x="200" y="40" width="4" height="60"/><path d="M180 60l22-30 22 30z"/>
+        <path d="M1110 30l-6 70h12z"/><path d="M1080 55c20-10 30-30 30-30s10 20 30 30"/>
+        <path d="M1100 46l-18-12M1116 46l18-12M1108 70l-22 6M1108 70l22 6" stroke="#07030d" stroke-width="3"/>
+      </g>
+    </svg>
+  </div>
+
+  <section id="countdown">
+    <div class="wrap">
+      <h2 class="spooky">The Countdown</h2>
+      <p class="sub" id="countLabel">Until Halloween night</p>
+      <div class="count">
+        <div class="unit"><b id="d">0</b><span>Days</span></div>
+        <div class="unit"><b id="h">0</b><span>Hours</span></div>
+        <div class="unit"><b id="m">0</b><span>Minutes</span></div>
+        <div class="unit"><b id="s">0</b><span>Seconds</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="patch">
+    <div class="wrap">
+      <h2 class="spooky">Pumpkin Patch</h2>
+      <p class="sub">Click a pumpkin to light it.</p>
+      <div class="patch" id="pumpkins"></div>
+      <p class="hint" id="litCount">0 of 5 lit</p>
+    </div>
+  </section>
+
+  <section id="events">
+    <div class="wrap">
+      <h2 class="spooky">Tonight's Frights</h2>
+      <p class="sub">Something wicked for everyone.</p>
+      <div class="grid">
+        <div class="card"><div class="emoji">🏚️</div><h3>Haunted House Walk</h3><div class="when">7:00 PM</div><p>Creaky floors, cold spots, and a few surprises waiting in the dark.</p></div>
+        <div class="card"><div class="emoji">🎃</div><h3>Pumpkin Carving</h3><div class="when">7:30 PM</div><p>Bring your best design. Prizes for the scariest and silliest faces.</p></div>
+        <div class="card"><div class="emoji">🧪</div><h3>Potion Bar</h3><div class="when">8:00 PM</div><p>Bubbling green punch, witch's brew and glowing mocktails.</p></div>
+        <div class="card"><div class="emoji">👻</div><h3>Costume Parade</h3><div class="when">9:00 PM</div><p>Walk the graveyard runway. The crowd picks the winner.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="costume">
+    <div class="wrap">
+      <h2 class="spooky">Costume Cauldron</h2>
+      <p class="sub">Stuck for ideas? Stir the pot.</p>
+      <div class="costume">
+        <div id="idea">?</div>
+        <button class="btn primary" id="stir">🧙 Stir the cauldron</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">🦇 Haunted Night · a demo page · <a href="index.html">back to the main page</a></div>
+</footer>
+
+<script>
+  // Stars
+  const stars = document.getElementById('stars');
+  for (let i = 0; i < 90; i++) {
+    const s = document.createElement('div');
+    s.className = 'star';
+    s.style.left = Math.random() * 100 + '%';
+    s.style.top = Math.random() * 70 + '%';
+    s.style.animationDelay = (Math.random() * 3) + 's';
+    s.style.opacity = .4 + Math.random() * .6;
+    stars.appendChild(s);
+  }
+
+  // Countdown to the next Oct 31, 7 PM local time
+  const pad = n => String(n).padStart(2, '0');
+  function target() {
+    const now = new Date();
+    let t = new Date(now.getFullYear(), 9, 31, 19, 0, 0);
+    const end = new Date(now.getFullYear(), 10, 1, 0, 0, 0);
+    if (now >= end) t = new Date(now.getFullYear() + 1, 9, 31, 19, 0, 0);
+    return t;
+  }
+  function tick() {
+    const now = new Date(), t = target();
+    let diff = t - now;
+    const label = document.getElementById('countLabel');
+    if (diff <= 0) { label.textContent = "🎃 It's Halloween night — the party is on!"; diff = 0; }
+    else label.textContent = 'Until Halloween night, ' + t.toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' });
+    const sec = Math.floor(diff / 1000);
+    document.getElementById('d').textContent = Math.floor(sec / 86400);
+    document.getElementById('h').textContent = pad(Math.floor(sec % 86400 / 3600));
+    document.getElementById('m').textContent = pad(Math.floor(sec % 3600 / 60));
+    document.getElementById('s').textContent = pad(sec % 60);
+  }
+  tick(); setInterval(tick, 1000);
+
+  // Pumpkins
+  const faces = [
+    'M38 44l8-10 8 10zM66 44l8-10 8 10zM36 62q24 18 48 0l-6 4-4-5-5 6-5-6-5 6-5-6-4 5z',
+    'M40 40h14v8H40zM66 40h14v8H66zM40 62h40v6H40z',
+    'M46 36l-10 12h14zM74 36l10 12H70zM38 60l8 8 7-7 7 7 7-7 7 7 8-8-2 10H40z',
+    'M40 44a6 6 0 1012 0 6 6 0 10-12 0zM68 44a6 6 0 1012 0 6 6 0 10-12 0zM50 60h20l-10 12z',
+    'M38 42l14 4-14 4zM82 42l-14 4 14 4zM38 62q22 14 44 0-22 6-44 0z'
+  ];
+  const patch = document.getElementById('pumpkins');
+  const lit = () => document.querySelectorAll('.pumpkin.lit').length;
+  faces.forEach((f, i) => {
+    const hue = [24, 28, 20, 30, 26][i];
+    patch.insertAdjacentHTML('beforeend', `
+      <svg class="pumpkin" viewBox="0 0 120 100" role="button" aria-label="Pumpkin ${i + 1}" tabindex="0">
+        <path d="M58 14q2-10 10-12" stroke="#3d6b1f" stroke-width="6" fill="none" stroke-linecap="round"/>
+        <ellipse cx="38" cy="56" rx="28" ry="36" fill="hsl(${hue} 95% 45%)"/>
+        <ellipse cx="82" cy="56" rx="28" ry="36" fill="hsl(${hue} 95% 45%)"/>
+        <ellipse cx="60" cy="56" rx="30" ry="38" fill="hsl(${hue} 100% 54%)"/>
+        <path class="face" d="${f}"/>
+      </svg>`);
+  });
+  patch.querySelectorAll('.pumpkin').forEach(p => {
+    const toggle = () => {
+      p.classList.toggle('lit');
+      const n = lit();
+      document.getElementById('litCount').textContent = n === 5 ? '🎃 The whole patch is glowing!' : `${n} of 5 lit`;
+    };
+    p.addEventListener('click', toggle);
+    p.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
+  });
+
+  // Costume generator
+  const adj = ['Zombie', 'Vampire', 'Haunted', 'Glow-in-the-dark', 'Skeleton', 'Werewolf', 'Cursed', 'Ghostly', 'Mummified', 'Witchy'];
+  const noun = ['Chef', 'Astronaut', 'Pirate', 'Librarian', 'Rock Star', 'Scarecrow', 'Ballerina', 'Detective', 'Cowboy', 'Robot'];
+  const idea = document.getElementById('idea');
+  document.getElementById('stir').onclick = () => {
+    let n = 0;
+    const spin = setInterval(() => {
+      idea.textContent = adj[Math.floor(Math.random() * adj.length)] + ' ' + noun[Math.floor(Math.random() * noun.length)];
+      if (++n > 10) clearInterval(spin);
+    }, 70);
+  };
+
+  // Ghost trail (desktop pointers only)
+  if (matchMedia('(pointer: fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    let last = 0;
+    addEventListener('mousemove', e => {
+      const now = performance.now();
+      if (now - last < 90) return;
+      last = now;
+      const g = document.createElement('div');
+      g.className = 'ghost';
+      g.textContent = Math.random() < .5 ? '👻' : '🦇';
+      g.style.left = e.clientX + 'px';
+      g.style.top = e.clientY + 'px';
+      document.body.appendChild(g);
+      setTimeout(() => g.remove(), 1100);
+    });
+  }
+</script>
+</body>
+</html>
